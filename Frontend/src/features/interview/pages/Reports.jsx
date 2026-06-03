@@ -359,7 +359,7 @@ const Reports = () => {
                       : "Needs Improvement"}
                 </span>
 
-                <span
+                {/* <span
                   style={{
                     color: "#60a5fa",
                     fontWeight: "700",
@@ -367,7 +367,32 @@ const Reports = () => {
                   }}
                 >
                   View Report →
-                </span>
+                </span> */}
+
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                  }}
+                >
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/interview/${report._id}`);
+                    }}
+                    style={{
+                      padding: "8px 12px",
+                      border: "none",
+                      borderRadius: "8px",
+                      background: "#2563eb",
+                      color: "white",
+                      cursor: "pointer",
+                      fontWeight: "600",
+                    }}
+                  >
+                    View Report
+                  </button>
+                </div>
               </div>
             </div>
           ))}

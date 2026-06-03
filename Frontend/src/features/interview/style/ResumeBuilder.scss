@@ -1,0 +1,207 @@
+.resume-builder {
+  min-height: 100vh;
+  padding: 40px;
+  background: #0f172a;
+}
+
+.resume-card {
+  max-width: 1200px;
+  margin: auto;
+
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 24px;
+
+  padding: 40px;
+  color: white;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.resume-card h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.resume-card > p {
+  color: #94a3b8;
+  margin-bottom: 40px;
+}
+
+/* =====================
+   Sections
+===================== */
+
+section {
+  background: #1e293b;
+  border: 1px solid #334155;
+
+  padding: 24px;
+  border-radius: 18px;
+
+  margin-bottom: 30px;
+}
+
+section h2 {
+  color: #ff2d78;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* =====================
+   Inputs
+===================== */
+
+input,
+textarea,
+select {
+  width: 100%;
+
+  background: #0f172a;
+  border: 1px solid #475569;
+
+  color: white;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  font-size: 0.95rem;
+
+  transition: all 0.2s ease;
+
+  margin-bottom: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+
+  border-color: #ff2d78;
+
+  box-shadow: 0 0 0 3px rgba(255, 45, 120, 0.2);
+}
+
+/* =====================
+   Dynamic Cards
+===================== */
+
+.group-card {
+  background: #111827;
+
+  border: 1px solid #334155;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  margin-bottom: 18px;
+
+  display: grid;
+  gap: 12px;
+}
+
+/* =====================
+   Buttons
+===================== */
+
+.add-btn {
+  background: #ff2d78;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 10px 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(255, 45, 120, 0.35);
+}
+
+/* =====================
+   Generate Resume
+===================== */
+
+.resume-generate-btn {
+  width: 100%;
+
+  padding: 18px;
+
+  margin-top: 30px;
+
+  background: linear-gradient(
+    135deg,
+    #ff2d78,
+    #ff4d94
+  );
+
+  color: white;
+
+  border: none;
+
+  border-radius: 14px;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.resume-generate-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 12px 25px rgba(255, 45, 120, 0.35);
+}
+
+/* =====================
+   Two-column layout
+===================== */
+
+@media (min-width: 900px) {
+  .group-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .group-card textarea {
+    grid-column: span 2;
+  }
+}
+
+/* =====================
+   Mobile
+===================== */
+
+@media (max-width: 768px) {
+  .resume-builder {
+    padding: 20px;
+  }
+
+  .resume-card {
+    padding: 24px;
+  }
+
+  .resume-card h1 {
+    font-size: 2rem;
+  }
+}

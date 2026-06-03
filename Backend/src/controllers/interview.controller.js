@@ -2,6 +2,7 @@ const pdfParse = require("pdf-parse");
 const {
   generateInterviewReport,
   generateResumePdf,
+  generateCustomResumePdf,
 } = require("../services/ai.service");
 const interviewReportModel = require("../models/interviewReport.model");
 
@@ -70,6 +71,25 @@ async function getInterviewReportByIdController(req, res) {
     message: "Interview report fetched successfully.",
     interviewReport,
   });
+}
+
+async function generateCustomResumeController(req, res) {
+  try {
+    const pdfBuffer = await generateCustomResumePdf(req.body);
+
+    res.set({
+      "Content-Type": "application/pdf",
+      "Content-Disposition": "attachment; filename=custom_resume.pdf",
+    });
+
+    res.send(pdfBuffer);
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
 }
 
 /**
@@ -148,4 +168,5 @@ module.exports = {
   getAllInterviewReportsController,
   generateResumePdfController,
   deleteInterviewController,
+  generateCustomResumeController,
 };

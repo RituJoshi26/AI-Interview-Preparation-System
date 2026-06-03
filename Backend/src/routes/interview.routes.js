@@ -49,6 +49,12 @@ interviewRouter.post(
   authMiddleware.authUser,
   interviewController.generateResumePdfController,
 );
+
+interviewRouter.post(
+  "/custom-resume",
+  authMiddleware.authUser,
+  interviewController.generateCustomResumeController,
+);
 interviewRouter.delete(
   "/:id",
   authMiddleware.authUser,
